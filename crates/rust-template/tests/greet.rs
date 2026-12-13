@@ -1,3 +1,5 @@
+//! Integration tests for `greet`.
+
 use rust_template::{Error, greet};
 
 #[test]

@@ -17,6 +17,8 @@
     typos
     zizmor
     mdbook
+    # scripts/*.sh
+    jq
   ];
 
   env.RUST_BACKTRACE = "1";
