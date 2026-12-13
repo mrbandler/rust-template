@@ -40,6 +40,8 @@ jobs:
         run: cargo shear
       - name: Each feature on its own
         run: cargo hack check --workspace --each-feature --no-dev-deps
+      - name: Published crates exist on crates.io
+        run: scripts/crates-reserved.sh
 
   test:
     name: Test (${{ matrix.os }})
