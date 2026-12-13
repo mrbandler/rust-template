@@ -1,6 +1,8 @@
 # Contributing to rust-template
 
-Thanks for your interest! Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first.
+Thanks for your interest! Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. If you
+use AI tools, read the [AI policy](AI_POLICY.md) too. For questions, use
+[Discussions](https://github.com/mrbandler/rust-template/discussions).
 
 ## Setup
 
@@ -18,6 +20,18 @@ Both install the git hooks: fast checks on commit, tests and dependency checks o
 3. Run `just check` before opening a PR.
 4. Open a PR. **The PR title must be a conventional commit too**: PRs are squash-merged and the
    title becomes the commit message that drives versioning and the changelog.
+
+## Adding a crate
+
+A crate that goes to crates.io has to exist there before its first release, because trusted
+publishing can't create crates. CI checks this in every pull request and names the command to
+run. The maintainer then runs it once:
+
+```sh
+just reserve-crate <name>
+```
+
+It publishes a placeholder 0.0.0 and sets up trusted publishing for the new crate.
 
 ## Code style
 

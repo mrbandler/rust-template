@@ -5,6 +5,8 @@ release_always = false
 # Keep `<crate>-v<version>` tags even when only one crate is published (dist matches on them).
 git_tag_name = "{{ package }}-v{{ version }}"
 pr_labels = ["release"]
+# Before 1.0 a feat commit still raises the minor version (0.1.x -> 0.2.0), not only the patch.
+features_always_increment_minor = true
 # init:bin:start
 # Library releases must never become "latest": README installer links use
 # releases/latest/download/…, which only the dist (binary) release has assets for.

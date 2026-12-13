@@ -191,11 +191,13 @@ Until this is done, the release-plz and docs workflow runs fail.
 
    A fine-grained personal access token works too, but it acts as you and expires; the App
    only has the permissions you gave it, on the repos it is installed on.
-2. **First publish by hand**: `cargo publish -p rust-template`. crates.io only lets you
-   configure a trusted publisher for a crate that already exists.
-3. **Trusted publisher** on crates.io (crate → Settings → Trusted Publishing) for each crate:
-   this repo, workflow `release-plz.yml`, environment `release`. The release job then gets a
-   short-lived publish token through GitHub's OIDC, and no crates.io token is stored anywhere.
+2. **Reserve each published crate**: `just reserve-crate rust-template`. crates.io only lets you
+   configure a trusted publisher for a crate that already exists, so this publishes a
+   placeholder 0.0.0 with an API token (scopes *publish-new* and *trusted-publishing*). It then
+   adds the trusted publisher (this repo, workflow `release-plz.yml`, environment `release`)
+   and allows only trusted publishing. CI fails while a published crate is not reserved.
+3. **Trusted publishing**: the release job gets a short-lived publish token through GitHub's
+   OIDC, and no crates.io token is stored anywhere.
    The environment pins publishing to the one job that declares `environment: release`;
    GitHub creates it on the first run. Add protection rules to it (e.g. only `main` may deploy)
    under Settings → Environments if you want.
